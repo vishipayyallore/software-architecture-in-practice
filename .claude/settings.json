@@ -147,6 +147,7 @@
       "Read(.env)",
       "Read(.env.*)",
       "Read(!.env.example)",
+      "Read(~/.ai-private/**)",
       "Read(.ai-private/**)",
       "Read(./.venv/**)",
       "Read(**/__pycache__/**)",
@@ -163,7 +164,11 @@
       "Write(.vscode/settings.json)",
       "Write(.githooks/**)",
       "Edit(tools/py/block_git_writes.py)",
-      "Write(tools/py/block_git_writes.py)"
+      "Write(tools/py/block_git_writes.py)",
+      "Edit(.github/hooks/**)",
+      "Edit(tools/py/source_material_guard.py)",
+      "Write(.github/hooks/**)",
+      "Write(tools/py/source_material_guard.py)"
     ]
   },
   "hooks": {

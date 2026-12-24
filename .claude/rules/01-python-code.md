@@ -3,7 +3,7 @@ paths:
   - "src/**/*.py"
   - "tests/**/*.py"
   - "tools/**/*.py"
-  - "projects/**/*.py"
+  - "poc/**/*.py"
 ---
 
 # Python code

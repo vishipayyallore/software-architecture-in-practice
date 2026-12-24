@@ -67,3 +67,10 @@ def test_copilot_read_tool(repo: Path, name: str, code: int, capsys: pytest.Capt
     payload = {"tool_name": "read_file", "tool_input": {"filePath": str(repo / name)}}
     assert main_any_tool(json.dumps(payload)) == code
     assert ("secret" in capsys.readouterr().err) == (code == 2)
+
+
+@pytest.mark.parametrize("name", [".ai-private/institution-terms.txt", ".AI-PRIVATE\\institution-terms.txt"])
+@pytest.mark.parametrize("tool", ["read_file", "create_file"])
+def test_the_private_denylist_is_off_limits(repo: Path, name: str, tool: str) -> None:
+    assert main_any_tool(json.dumps({"tool_name": tool, "tool_input": {"filePath": f"{repo}/{name}"}})) == 2
+    assert not decide(f"cat ~/{name}")[0]

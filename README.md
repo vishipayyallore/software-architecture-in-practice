@@ -1,5 +1,9 @@
 # Software Architecture in Practice
 
+[![CI: Python](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-python.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-python.yml)
+[![CI: Documentation](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-documentation.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-documentation.yml)
+[![CI: Governance](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-governance.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-governance.yml)
+
 ![Focus](https://img.shields.io/badge/Focus-Software%20%7C%20Data%20%7C%20AI-8E7CC3?style=flat-square)
 ![Curriculum](https://img.shields.io/badge/Curriculum-48%20Topics%20%7C%204%20Cycles-C4768E?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-Python%20%7C%20C%23%20%7C%20SQL-5B8FB9?style=flat-square)
@@ -298,7 +302,8 @@ uv run python -m pytest
 ```
 
 Claude Code and GitHub Copilot share rules from [AGENTS.md](AGENTS.md): AI tools never commit, and edit only on the
-day's work branch. After cloning, enable the Claude Code commit backstop once from your own terminal:
+day's work branch. Private study sources stay out of the repository, and notes are original writing. After cloning,
+enable the Claude Code commit backstop once from your own terminal:
 
 ```powershell
 git config core.hooksPath .githooks

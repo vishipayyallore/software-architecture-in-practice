@@ -16,8 +16,6 @@ software-architecture-in-practice/
 │   ├── images/
 │   │   └── .gitkeep
 │   └── 01-folder-structure.md
-├── projects/
-│   └── .gitkeep
 ├── src/
 │   └── software_architecture_in_practice/
 │       └── __init__.py
@@ -25,7 +23,7 @@ software-architecture-in-practice/
 │   ├── unit/                (governance script tests)
 │   └── conftest.py
 ├── tools/
-│   ├── py/                  (governance scripts)
+│   ├── py/                  (governance scripts, guards and the PDF converter)
 │   └── README.md
 ├── .gitattributes
 ├── .gitignore
@@ -74,7 +72,6 @@ software-architecture-in-practice/
 | `reference-materials/` | Planned. Source lists and original summaries, never copies of copyrighted works. |
 | `resources/` | Planned. Supporting assets such as templates and checklists. |
 | `docs/` | This folder map, images, and AI governance with shared memory and session state. |
-| `projects/` | An empty placeholder from the initial setup. The README layout does not use it. |
 | `src/software_architecture_in_practice/` | Python code that is reused across proofs of concept. |
 | `tests/` | Automated tests for `src/` and `tools/`. |
 | `tools/py/` | Repository automation, kept separate from the code in `src/`. |

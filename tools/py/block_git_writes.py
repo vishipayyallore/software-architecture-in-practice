@@ -80,7 +80,9 @@ PRIVATE_FOLDER = ".ai-private"
 # Real environment files (`.env`, `.env.local`, `.env*`) hold secrets; only the `.env.example` template may be named. A word
 # character before the dot is skipped, so `process.env` passes (Swamy, 24 December 2026).
 SECRET_FILE = re.compile(r"(?<!\w)\.env(?![\w-])(?!\.example(?![\w.-]))", re.IGNORECASE)
-SECRET_REASON = ".env files hold secrets; only .env.example may be read or changed (AGENTS.md section 3)"
+SECRET_REASON = (
+    ".env files hold secrets and .ai-private/ is private; only .env.example may be read or changed (AGENTS.md section 3)"
+)
 GIT_STANDALONE_FLAGS = frozenset(
     {
         "--no-pager",
@@ -198,7 +200,7 @@ REDIRECT_PATTERN = re.compile(
 STOP_MESSAGE = (
     "BLOCKED: {reason}\n"
     "STOP. AI tools never run git write commands, never ask about committing, and never touch the private "
-    "denylist folder (AGENTS.md sections 1 and 3).\n"
+    "denylist folder or the originals in source-material/ (AGENTS.md sections 1 and 3).\n"
     'Do not retry in another form. Finish the task, then say "Ready for your review." and list the files '
     "you created, changed or deleted. Swamy reviews and commits.\n"
     "If git or gh was only text in your command (a pattern, label or path), stop and tell Swamy; the supported "
@@ -212,6 +214,13 @@ EDIT_STOP_MESSAGE = (
     "holds everything). Then repeat the edit. "
     "If that command is blocked, stop and tell Swamy."
 )
+
+
+def _source_guard():
+    """The shared `source-material/` guard beside this file. Imported on use, so a missing file blocks the call."""
+    import source_material_guard
+
+    return source_material_guard
 
 
 def work_branch(today: date | None = None) -> str:
@@ -455,6 +464,9 @@ def decide(command: str, today: date | None = None, cwd: str | None = None) -> t
         return False, f"the private folder {PRIVATE_FOLDER}/ is off limits (AGENTS.md section 3)"
     if SECRET_FILE.search(command):
         return False, SECRET_REASON
+    reason = _source_guard().check_command(command, cwd)
+    if reason:
+        return False, reason
     today = today or date.today()
     for match in TOOL_PATTERN.finditer(command):
         tool = match.group(1).lower()
@@ -659,19 +671,27 @@ def _named_paths(value: object) -> list[str]:
 
 
 def _names_secret_file(paths: list[str]) -> bool:
-    """True when any path is a real environment file. Prints the block message, so the caller only returns 2."""
-    if not any(SECRET_FILE.match(re.split(r"[\\/]", path)[-1]) for path in paths):
+    """True when any path is a real environment file or in the private folder. Prints the block message."""
+    if not any(PRIVATE_FOLDER in path.lower() or SECRET_FILE.match(re.split(r"[\\/]", path)[-1]) for path in paths):
         return False
     print(STOP_MESSAGE.format(reason=SECRET_REASON), file=sys.stderr)
     return True
 
 
-def _edit_verdict(args: object, cwd: str | None = None) -> int:
+def _touches_source(tool: str, paths: list[str], cwd: str | None) -> bool:
+    """True when a file tool would change an original in `source-material/`. Prints the block message."""
+    reason = _source_guard().check_tool(tool, paths, cwd)
+    if reason:
+        print(STOP_MESSAGE.format(reason=reason), file=sys.stderr)
+    return bool(reason)
+
+
+def _edit_verdict(args: object, cwd: str | None = None, tool: str = "edit") -> int:
     """Exit code for an edit tool call: 0 on today's work branch for every file it names, 2 otherwise or with no file."""
     paths = _edit_paths(args)
     if not paths:
         raise ValueError("an edit names no file path")
-    if _names_secret_file(paths):
+    if _names_secret_file(paths) or _touches_source(tool, paths, cwd):
         return 2
     for path in paths:
         allowed, reason = check_edit_target(str(Path(cwd, path)) if cwd else path)
@@ -692,7 +712,7 @@ def main(stdin_text: str) -> int:
             raise ValueError("missing or ambiguous tool arguments")
         args = payload[keys[0]]
         if _tool_name(payload) in EDIT_TOOL_NAMES:
-            return _edit_verdict(args)
+            return _edit_verdict(args, _payload_cwd(payload), _tool_name(payload))
         if isinstance(args, str):
             args = json.loads(args)
         if not isinstance(args, dict):
@@ -750,7 +770,7 @@ def main_any_tool(stdin_text: str) -> int:
         args = payload[keys[0]]
         tool = str(payload.get("tool_name") or payload.get("toolName") or "")
         if _tool_name(payload).removeprefix("copilot") in ANY_TOOL_EDIT_NAMES:
-            return _edit_verdict(args, _payload_cwd(payload))
+            return _edit_verdict(args, _payload_cwd(payload), _tool_name(payload))
         if isinstance(args, str):
             # Copilot CLI sends JSON-encoded arguments; a freeform tool, such as an apply-patch tool, sends its raw input
             # text instead (review 2026-10-07). Raw text is checked as a command only when the tool runs commands.
@@ -770,6 +790,13 @@ def main_any_tool(stdin_text: str) -> int:
         if not isinstance(args, dict):
             raise ValueError("tool arguments must be an object")
         if _names_secret_file(_named_paths(args)):
+            return 2
+        # A delete, rename or move tool may name its files under any key, so all its one-line strings are checked.
+        if re.search(r"delete|remove|rename|move", _tool_name(payload)):
+            named = [text for text in _strings(args) if "\n" not in text]
+        else:
+            named = _named_paths(args)
+        if _touches_source(tool, named, _payload_cwd(payload)):
             return 2
         command = args.get("command")
         if isinstance(command, str) and command.strip():

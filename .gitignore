@@ -438,4 +438,4 @@ venv/
 *.sqlite3
 
 ## Source-material
-source-material/
+/source-material/

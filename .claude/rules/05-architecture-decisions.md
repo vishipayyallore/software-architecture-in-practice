@@ -1,11 +1,11 @@
 ---
 paths:
-  - "docs/adr/**"
+  - "architecture-decision-records/**"
 ---
 
 # Architecture decision records
 
-- One decision per file: `docs/adr/NNNN-kebab-case-title.md`, numbered in sequence and never renumbered.
+- One decision per file: `architecture-decision-records/NNNN-kebab-case-title.md`, numbered in sequence and never renumbered.
 - Sections: Status, Date, Context, Decision drivers, Options considered, Decision, Consequences.
 - Compare at least two real options against the same drivers. Consequences include the negative ones.
 - AI tools write records as `Proposed`. Only Swamy marks one `Accepted` or `Rejected`.

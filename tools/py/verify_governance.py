@@ -23,7 +23,7 @@ from governance_lib import (
 )
 from sync_governance import sync
 
-AGENTS = ("ci-verify", "technical-review", "architecture-review")
+AGENTS = ("ci-verify", "technical-review", "architecture-review", "security-review")
 SKILLS = (
     "ci-checks",
     "new-learning-module",
@@ -32,6 +32,7 @@ SKILLS = (
     "session-handoff",
     "architecture-decision",
     "governance-audit",
+    "source-material",
 )
 REQUIRED_FILES = (
     *(f".claude/agents/{name}.md" for name in AGENTS),
@@ -48,8 +49,10 @@ REQUIRED_FILES = (
     "docs/ai/memory/MEMORY.md",
     "docs/ai/state/STATE.md",
     "tools/py/block_git_writes.py",
+    "tools/py/source_material_guard.py",
     "tools/py/governance_lib.py",
     "tools/py/sync_governance.py",
+    "tools/py/transcript_to_md.py",
     "tools/py/verify_governance.py",
 )
 FORBIDDEN_VERBS = (
@@ -71,7 +74,7 @@ FORBIDDEN_VERBS = (
 FLAGGED_VARIANT_VERBS = ("add", "commit", "push")
 # Order matters: the last pattern carves the template out of `.env.*`. A Read deny also stops Edit and Write
 # (code.claude.com/docs/en/permissions, read 24 December 2026).
-SECRET_READ_RULES = ("Read(.env)", "Read(.env.*)", "Read(!.env.example)", "Read(.ai-private/**)")
+SECRET_READ_RULES = ("Read(.env)", "Read(.env.*)", "Read(!.env.example)", "Read(.ai-private/**)", "Read(~/.ai-private/**)")
 UV_MANAGED_FILES = ("uv.lock", ".python-version")
 HOOK_EVENT = "PreToolUse"
 COPILOT_COMMAND = "uv run --no-project python tools/py/block_git_writes.py --any-tool"
@@ -82,7 +85,14 @@ TERMINAL_RULES = (
     r"|release|repo\s+(create|delete|edit|fork|rename|archive)|api)(\s|$)/",
 )
 HOOK_MATCHER = "Bash|PowerShell|Monitor|mcp__terminal__run_in_terminal|mcp__workspace__bash|Write|Edit|MultiEdit|NotebookEdit"
-ASK_PATHS = (".claude/settings.json", ".vscode/settings.json", ".githooks/**", "tools/py/block_git_writes.py")
+ASK_PATHS = (
+    ".claude/settings.json",
+    ".vscode/settings.json",
+    ".githooks/**",
+    ".github/hooks/**",
+    "tools/py/block_git_writes.py",
+    "tools/py/source_material_guard.py",
+)
 BUDGET_AGENTS, BUDGET_COMBINED, BUDGET_RULE, BUDGET_MEMORY, BUDGET_STATE = 130, 200, 60, 50, 60
 MAX_DESCRIPTION = 300
 SELFTEST_BLOCKED = (
@@ -94,6 +104,8 @@ SELFTEST_BLOCKED = (
     "git switch main",
     "git diff --ext-diff",
     "cat .env",
+    "rm source-material/book.pdf",
+    "echo x > source-material/book.pdf",
 )
 LINK_PATTERN = re.compile(r"\]\(([^)\s]+)\)")
 SECRET_PATTERN = re.compile(r"(?<![A-Za-z0-9_-])sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}")

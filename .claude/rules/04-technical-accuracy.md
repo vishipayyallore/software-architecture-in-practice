@@ -2,7 +2,11 @@
 paths:
   - "src/**"
   - "docs/**"
-  - "projects/**"
+  - "topics/**"
+  - "sessions/**"
+  - "case-studies/**"
+  - "architecture-decision-records/**"
+  - "poc/**"
 ---
 
 # Technical accuracy

@@ -2,19 +2,21 @@
 
 ## Focus
 
-Aligning the repository with the README charter: 48 topics, four cycles, sessions, topics and POCs.
+Governance now matches the README layout: sessions, topics, decision records and proofs of concept.
 
 ## Last completed
 
-The README now uses Swamy's draft. The folder map and `CONVENTIONS.md` follow its layout.
+- Moved `AGENTS.md`, rules and skills from the old folders to the README layout.
+- Added rules for source material, learning content and agent safety, the `source-material` skill and the
+  `security-review` agent.
+- The guard now blocks changes to private sources, for Claude and Copilot.
+- Added the PDF converter `tools/py/transcript_to_md.py`, and removed `projects/.gitkeep` with Swamy's approval.
+- Added CI badges and pinned the workflow actions to exact commits.
 
 ## Next step
 
-With Swamy's approval, update the governance files that still use the old layout: `AGENTS.md` section 4, rules 01, 02,
-04, 05, 06 and 08, and the skills `new-learning-module` and `architecture-decision`.
+Swamy reviews and commits, runs `git config core.hooksPath .githooks`, then records the first session and topic.
 
 ## Open questions
 
-- Approval to delete `projects/.gitkeep`; the README layout has no `projects/` folder.
-- Swamy keeps the detailed session-generation instructions separate from the README; they are not in the repository.
-- CI workflows and Copilot hook enforcement are unverified.
+- Live hook enforcement in each client is unverified.
