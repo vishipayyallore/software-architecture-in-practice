@@ -10,13 +10,13 @@ A structured, practice-oriented journey exploring Software Architecture, Data Ar
 engineering practices through architectural reasoning, real-world scenarios, technical deep dives, and hands-on
 implementation.
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 This repository is an independent learning, mentoring, and experimentation initiative. The session notes, architectural
 analyses, implementations, and proofs of concept (POCs) are maintained for educational and knowledge-sharing purposes.
 Examples are simplified for clarity and are not production templates.
 
-## Overview
+## 📖 Overview
 
 Software architecture is an evolving discipline that requires continuous learning, critical thinking, sound engineering
 judgement, and the ability to make decisions under constraints.
@@ -30,7 +30,7 @@ architecture with modern data platforms, machine learning systems, generative AI
 The emphasis is not merely on understanding technologies, but on developing the ability to evaluate architectural
 alternatives, understand their implications, and make defensible engineering decisions.
 
-## Learning Objectives
+## 🎯 Learning Objectives
 
 - Strengthen software architecture fundamentals and architectural reasoning.
 - Develop expertise in system design and distributed systems.
@@ -41,7 +41,7 @@ alternatives, understand their implications, and make defensible engineering dec
 - Develop the ability to make and communicate enterprise architecture decisions.
 - Bridge theoretical knowledge with practical implementation experience.
 
-## Architecture Domains
+## 🏗️ Architecture Domains
 
 The learning programme is organised around seven core domains.
 
@@ -117,7 +117,7 @@ The learning programme is organised around seven core domains.
 - Technical leadership and stakeholder alignment
 - Architecture communication and influence
 
-## Learning Approach
+## 🚀 Learning Approach
 
 The programme follows a structured, incremental mentoring approach.
 
@@ -138,7 +138,7 @@ Each session focuses on one architectural topic and explores it from a practical
 9. **Hands-on POC** – Validate architectural assumptions through a focused proof of concept.
 10. **Architectural Takeaway** – Consolidate the key decision and engineering lesson.
 
-## 48-Topic Mentoring Curriculum
+## 📚 48-Topic Mentoring Curriculum
 
 The programme follows a 48-topic rotating curriculum covering Software, Data, and AI Architecture.
 
@@ -193,7 +193,7 @@ The programme follows a 48-topic rotating curriculum covering Software, Data, an
 | 46 | Model Validation |
 | 47 | Senior Architect Craft |
 
-## Four-Cycle Learning Model
+## 🔄 Four-Cycle Learning Model
 
 Each topic is revisited across four cycles to develop progressively deeper architectural judgement.
 
@@ -206,7 +206,7 @@ Each topic is revisited across four cycles to develop progressively deeper archi
 
 After Cycle 4, the programme repeats with new scenarios and deeper engineering challenges.
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 The learning exercises may use the following technologies and platforms.
 
@@ -226,7 +226,7 @@ The learning exercises may use the following technologies and platforms.
 
 Technology selection will be driven by the problem and architectural requirements rather than familiarity or popularity.
 
-## Hands-on Learning and POCs
+## 🧪 Hands-on Learning and POCs
 
 Practical exercises are an integral part of the programme.
 
@@ -240,7 +240,7 @@ Each proof of concept (POC) is designed to:
 
 POCs should remain small, reproducible, locally executable, and free of unnecessary infrastructure costs.
 
-## Repository Organisation
+## 📁 Repository Organisation
 
 The repository will evolve incrementally as mentoring sessions and practical exercises are completed.
 
@@ -272,7 +272,7 @@ software-architecture-in-practice/
 These folders appear with their first content. Supporting folders (`docs/`, `src/`, `tests/` and `tools/`) are described
 in the [folder structure](docs/01-folder-structure.md).
 
-## Guiding Principles
+## 🧭 Guiding Principles
 
 - Understand the problem before selecting a technology.
 - Prefer simplicity over unnecessary architectural complexity.
@@ -283,12 +283,12 @@ in the [folder structure](docs/01-folder-structure.md).
 - Validate assumptions through experimentation.
 - Continuously evolve architectural knowledge and engineering judgement.
 
-## Intended Outcome
+## 🏆 Intended Outcome
 
 Develop the technical depth, architectural judgement, and engineering leadership capabilities required to design,
 evaluate, communicate, and evolve complex enterprise software, data, and AI systems.
 
-## Repository Setup
+## ⚙️ Repository Setup
 
 You need [uv](https://docs.astral.sh/uv/) and Git. The Python code uses Python 3.12.
 

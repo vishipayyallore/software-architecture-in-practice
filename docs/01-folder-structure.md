@@ -44,7 +44,7 @@ software-architecture-in-practice/
 
 ## 🗺️ Target Structure (Incremental Evolution)
 
-These folders come from the [README](../README.md#repository-organisation). Each one appears with its first content:
+These folders come from the [README](../README.md#-repository-organisation). Each one appears with its first content:
 
 ```text
 software-architecture-in-practice/
