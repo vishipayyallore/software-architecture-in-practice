@@ -2,18 +2,19 @@
 
 ## Focus
 
-Repository onboarding: structure, README and AI governance, modelled on `prompt-engineering-in-practice`.
+Aligning the repository with the README charter: 48 topics, four cycles, sessions, topics and POCs.
 
 ## Last completed
 
-Added the governance files, checks, CI workflows, README and folder map. No learning content exists yet.
+The README now uses Swamy's draft. The folder map and `CONVENTIONS.md` follow its layout.
 
 ## Next step
 
-Swamy reviews and commits, then enables the local Git hook described in the README. After that, the first learning
-note under `docs/learning-notes/01-architectural-principles/`.
+With Swamy's approval, update the governance files that still use the old layout: `AGENTS.md` section 4, rules 01, 02,
+04, 05, 06 and 08, and the skills `new-learning-module` and `architecture-decision`.
 
 ## Open questions
 
-- The seven planned topics come from the original README description; their order is a proposal.
-- CI workflows and live hook enforcement in Claude Code and Copilot are unverified.
+- Approval to delete `projects/.gitkeep`; the README layout has no `projects/` folder.
+- Swamy keeps the detailed session-generation instructions separate from the README; they are not in the repository.
+- CI workflows and Copilot hook enforcement are unverified.

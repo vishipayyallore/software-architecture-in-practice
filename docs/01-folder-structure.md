@@ -1,7 +1,7 @@
 # Folder Structure
 
-> **Core Principle:** Notes are for understanding. Decision records are for reasoning. Source code is for reusable
-> implementations. Projects are for complete systems. Tests are for verification.
+> **Core Principle:** Sessions are the chronological record. Topics hold reusable technical material. Proofs of concept
+> test assumptions. Decision records capture reasoning.
 
 ## 📁 Current Directory Tree
 
@@ -42,24 +42,49 @@ software-architecture-in-practice/
 └── uv.lock
 ```
 
+## 🗺️ Target Structure (Incremental Evolution)
+
+These folders come from the [README](../README.md#repository-organisation). Each one appears with its first content:
+
+```text
+software-architecture-in-practice/
+├── sessions/
+│   ├── 2026/
+│   └── 2027/
+├── topics/
+│   ├── 00-transformer-attention/
+│   ├── 01-kubernetes-gpu-pools/
+│   └── ...
+├── case-studies/
+├── architecture-decision-records/
+├── poc/
+├── reference-materials/
+└── resources/
+```
+
 ## 📂 Directory Responsibilities
 
 | Directory | Responsibility |
 | :--- | :--- |
-| `docs/learning-notes/` | Numbered topics with concepts, diagrams, trade-offs and exercises (planned). |
-| `docs/adr/` | Architecture decision records (planned). |
-| `docs/ai/` | AI governance notes, shared memory and session state. |
-| `docs/images/` | Images that Mermaid cannot express, referenced from the documentation. |
-| `.claude/`, `.github/`, `.githooks/`, `.vscode/` | AI rules, skills, agents, enforcement and CI. See [governance](ai/governance.md). |
-| `projects/` | End-to-end example systems that combine several ideas. |
-| `src/software_architecture_in_practice/` | Reusable, tested implementations of patterns. |
-| `tests/` | Automated tests. |
+| `sessions/YYYY/` | Planned. The chronological record of mentoring sessions, following the README session structure. |
+| `topics/NN-topic/` | Planned. Reusable material for a curriculum topic, shared by all four cycles. `NN` is its curriculum number. |
+| `case-studies/` | Planned. Realistic enterprise scenarios. |
+| `architecture-decision-records/` | Planned. One architecture decision per file. |
+| `poc/` | Planned. Small, reproducible proofs of concept with their code, measurements and conclusions. |
+| `reference-materials/` | Planned. Source lists and original summaries, never copies of copyrighted works. |
+| `resources/` | Planned. Supporting assets such as templates and checklists. |
+| `docs/` | This folder map, images, and AI governance with shared memory and session state. |
+| `projects/` | An empty placeholder from the initial setup. The README layout does not use it. |
+| `src/software_architecture_in_practice/` | Python code that is reused across proofs of concept. |
+| `tests/` | Automated tests for `src/` and `tools/`. |
 | `tools/py/` | Repository automation, kept separate from the code in `src/`. |
+| `.claude/`, `.github/`, `.githooks/`, `.vscode/` | AI rules, skills, agents, enforcement and CI. See [governance](ai/governance.md). |
 
 ## 📄 Root Files
 
 | File | Description |
 | :--- | :--- |
+| `README.md` | The programme charter: purpose, domains, curriculum and learning model. |
 | `AGENTS.md`, `CLAUDE.md` | Instructions for AI tools; `AGENTS.md` is the source. |
 | `CONVENTIONS.md`, `CORRECTIONS.md` | Standing conventions, and mistakes with the rule that prevents a repeat. |
 | `.gitattributes`, `.gitignore` | Line endings, and files kept out of Git. |
@@ -67,29 +92,11 @@ software-architecture-in-practice/
 | `.python-version` | Pins Python `3.12`, aligned with `requires-python`. |
 | `pyproject.toml`, `uv.lock` | Project metadata, dependencies and their locked versions. |
 
-## 🗺️ Target Structure (Incremental Evolution)
-
-The root-level structure is frozen. Subfolders appear only when they have content. The topic names below are a plan:
-
-```text
-docs/
-├── adr/
-│   └── NNNN-kebab-case-title.md
-└── learning-notes/
-    ├── 01-architectural-principles/
-    ├── 02-design-patterns/
-    ├── 03-system-design/
-    ├── 04-distributed-systems/
-    ├── 05-scalability/
-    ├── 06-cloud-native-engineering/
-    └── 07-architectural-decision-making/
-```
-
 ## 📐 Conventions & Verification Checklist
 
-1. Number notes in sequence within each topic, and decision records in sequence across the repository.
-2. Keep reusable code in `src/`, complete systems in `projects/` and repository scripts in `tools/`.
-3. Define dependencies in `pyproject.toml` through `uv`, never by hand-editing `uv.lock`.
-4. Remove a `.gitkeep` once its folder has real files, after Swamy approves it by name.
-5. Add `__init__.py` to new Python package folders.
+1. Record each session once under `sessions/YYYY/`, and link to the topic, POC or decision record it produced.
+2. Reuse the same topic folder in every cycle instead of creating a new one.
+3. Keep experiments in `poc/`. Move Python code to `src/` only when more than one experiment needs it.
+4. Define Python dependencies in `pyproject.toml` through `uv`, never by hand-editing `uv.lock`.
+5. Remove a `.gitkeep` once its folder has real files, after Swamy approves it by name.
 6. Update the current tree in this file when the layout changes.
