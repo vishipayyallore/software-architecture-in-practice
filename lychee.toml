@@ -1,0 +1,15 @@
+# Offline link check: local files and anchors only, so results are deterministic.
+# Run: lychee --config lychee.toml "**/*.md" ".github/**/*.md" ".claude/**/*.md"
+verbose = "info"
+no_progress = true
+offline = true
+include_fragments = "full"
+
+# Regular expressions matched against the path: dependencies and generated copies of the rules.
+exclude_path = [
+  '^(\.[/\\])?\.venv[/\\]',
+  '^(\.[/\\])?node_modules[/\\]',
+  '^(\.[/\\])?\.superpowers[/\\]',
+  '^(\.[/\\])?\.github[/\\]instructions[/\\]',
+  '^(\.[/\\])?\.github[/\\]copilot-instructions\.md$',
+]

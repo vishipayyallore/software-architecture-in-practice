@@ -1,0 +1,40 @@
+[project]
+name = "software-architecture-in-practice"
+version = "0.1.0"
+description = "A structured, practice-oriented journey through software architecture, from principles to real-world decisions."
+readme = "README.md"
+authors = [
+    { name = "Viswanatha Swamy", email = "vishipayyallore@yahoo.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+software-architecture-in-practice = "software_architecture_in_practice:main"
+
+[build-system]
+requires = ["uv_build>=0.12.22,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 127
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint.per-file-ignores]
+# These scripts put their own folder on sys.path before importing, so they run without PYTHONPATH.
+"tools/py/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

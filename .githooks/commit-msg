@@ -1,0 +1,11 @@
+#!/bin/sh
+# Backstop for the "AI never commits" rule (AGENTS.md section 1).
+# Claude Code sets CLAUDECODE=1 in its shells, so a commit made from inside a Claude session is rejected.
+# Swamy commits from a normal terminal or the VS Code source-control UI. Activate once with:
+#   git config core.hooksPath .githooks
+if [ -n "$CLAUDECODE" ]; then
+  echo "BLOCKED: commit attempted inside a Claude Code session. AI tools never commit (AGENTS.md section 1)." >&2
+  echo "Commit from a normal terminal or the VS Code source-control UI instead." >&2
+  exit 1
+fi
+exit 0

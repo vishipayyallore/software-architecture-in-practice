@@ -1,0 +1,10 @@
+{
+  "chat.useAgentsMdFile": false,
+  "chat.useClaudeMdFile": false,
+  "chat.includeApplyingInstructions": true,
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "chat.tools.terminal.autoApprove": {
+    "/(^|[\\s&;|(\\\\/])git(\\.exe)?\\s+(.*\\s)?(add|commit|push|pull|stash|reset|rebase|merge|cherry-pick|revert|tag|clean|restore|checkout|switch|rm|mv|am)(\\s|$)/": false,
+    "/(^|[\\s&;|(\\\\/])gh(\\.exe)?\\s+((pr|issue)\\s+(create|merge|close|edit|ready|review|comment|reopen)|release|repo\\s+(create|delete|edit|fork|rename|archive)|api)(\\s|$)/": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "uv run --no-project python tools/py/block_git_writes.py --any-tool; exit $LASTEXITCODE",
+        "powershell": "uv run --no-project python tools/py/block_git_writes.py --any-tool; if ($null -eq $LASTEXITCODE) { exit 2 }; exit $LASTEXITCODE",
+        "cwd": ".",
+        "timeout": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+name: CI - Governance
+
+on:
+  push:
+    branches: [main, 'swamy/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify AI governance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Generated Copilot files are up to date
+        run: uv run --locked python tools/py/sync_governance.py --check
+
+      - name: Verify governance
+        run: uv run --locked python tools/py/verify_governance.py

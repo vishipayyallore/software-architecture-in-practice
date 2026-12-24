@@ -1,0 +1,23 @@
+// Markdown lint settings.
+{
+  "gitignore": true,
+  "globs": ["**/*.md", ".claude/**/*.md", ".github/**/*.md"],
+  // Generated copies, and design and plan documents written by tooling.
+  "ignores": [
+    "**/node_modules/**",
+    "**/.venv/**",
+    ".superpowers/**",
+    "docs/superpowers/**",
+    ".github/instructions/**",
+    ".github/copilot-instructions.md"
+  ],
+  "config": {
+    "default": true,
+    // Wrap prose near 120 characters; code, tables and headings may run longer.
+    "MD013": { "line_length": 120, "code_blocks": false, "tables": false, "headings": false },
+    "MD024": { "siblings_only": true },
+    "MD033": { "allowed_elements": ["details", "summary", "br", "sub", "sup", "b"] },
+    // Skills, agents and rules start with YAML frontmatter, and CLAUDE.md starts with @AGENTS.md.
+    "MD041": false
+  }
+}
