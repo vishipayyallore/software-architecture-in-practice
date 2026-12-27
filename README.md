@@ -296,6 +296,13 @@ in the [folder structure](docs/01-folder-structure.md).
 Develop the technical depth, architectural judgement, and engineering leadership capabilities required to design,
 evaluate, communicate, and evolve complex enterprise software, data, and AI systems.
 
+## 🔁 Start the Day and Raise the Pull Request
+
+- Say "start my day" (skill `start-my-day`): fetch, update `main`, create today's branch.
+- Say "raise the pull request" (skill `raise-pull-request`): check, push, open it and wait for GitHub.
+  It merges only after your yes. Commits are always yours.
+- Needs the GitHub CLI signed in (`gh auth status`).
+
 ## ⚙️ Repository Setup
 
 You need [uv](https://docs.astral.sh/uv/) and Git. The Python code uses Python 3.12.

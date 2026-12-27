@@ -19,6 +19,9 @@ architecture: sessions, topic notes, decision records, and proofs of concept.
   use `git switch --no-track -c swamy/<ddmmm>-work origin/main`.
 - **Sync exception.** `git fetch` on any branch, and `git pull --ff-only` on `main` only. Each is the whole command.
 - **Delete exception.** Right after branching from an older work branch, `git branch -d <older>` (never `-D`).
+- **Script exception.** Only when Swamy asks, run `uv run python tools/py/pr_flow.py` (skills `start-my-day` and
+  `raise-pull-request`). It alone may push a work branch, open a pull request and, after Swamy's yes to that pull
+  request number, merge it. It never stages, commits, force-pushes or pushes `main`.
 - Never ask, offer or suggest to commit. Undo your own edit with the edit tools, never git.
 - If a tool blocks a command, **stop and report**. Never look for a way around a block.
 - Finish every task with "Ready for your review." and the files created, changed and deleted. Swamy commits.

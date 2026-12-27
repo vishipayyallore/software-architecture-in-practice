@@ -30,6 +30,8 @@ SKILLS = (
     "pattern-to-module",
     "right-first-time",
     "session-handoff",
+    "start-my-day",
+    "raise-pull-request",
     "architecture-decision",
     "governance-audit",
     "source-material",
