@@ -1,8 +1,16 @@
 # Software Architecture in Practice
 
 > ⚠️ **Disclaimer: this is Swamy's personal learning repository.** It is not written or maintained for anyone else.
-> Please do not treat anything here as advice, reference material, training content or production guidance. The content
-> is AI-assisted and may be wrong. It does not represent any employer, client or institution.
+>
+> - Nothing here is advice, reference material, training content or production guidance.
+> - It is for education and self-study, not for production, commercial deployment or benchmarking. Code may be
+>   simplified.
+> - The content is AI-assisted and may be wrong.
+> - Some ideas and code are adapted from material I study, and I credit the source where I know it. Other
+>   interpretations and implementations are my own.
+> - It does not represent, and is not endorsed by, any employer, client, institution, author, publisher or course
+>   provider.
+> - Third-party material keeps its own copyright and licence terms.
 
 [![CI: Python](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-python.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-python.yml)
 [![CI: Documentation](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-documentation.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-documentation.yml)
@@ -17,12 +25,6 @@
 A structured, practice-oriented journey exploring Software Architecture, Data Architecture, AI Architecture, and modern
 engineering practices through architectural reasoning, real-world scenarios, technical deep dives, and hands-on
 implementation.
-
-## ⚠️ Disclaimer
-
-This repository is an independent learning, mentoring, and experimentation initiative. The session notes, architectural
-analyses, implementations, and proofs of concept (POCs) are maintained for educational and knowledge-sharing purposes.
-Examples are simplified for clarity and are not production templates.
 
 ## 📖 Overview
 
