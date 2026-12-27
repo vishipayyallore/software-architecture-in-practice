@@ -1,5 +1,9 @@
 # Software Architecture in Practice
 
+> ⚠️ **Disclaimer: this is Swamy's personal learning repository.** It is not written or maintained for anyone else.
+> Please do not treat anything here as advice, reference material, training content or production guidance. The content
+> is AI-assisted and may be wrong. It does not represent any employer, client or institution.
+
 [![CI: Python](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-python.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-python.yml)
 [![CI: Documentation](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-documentation.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-documentation.yml)
 [![CI: Governance](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-governance.yml/badge.svg?branch=main)](https://github.com/vishipayyallore/software-architecture-in-practice/actions/workflows/ci-governance.yml)
